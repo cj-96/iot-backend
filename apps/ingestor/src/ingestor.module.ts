@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
+import { SharedConfigModule } from '@app/common';
 import { IngestorController } from './ingestor.controller';
 import { IngestorService } from './ingestor.service';
-import { ConfigModule } from '@nestjs/config';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true })],
+  imports: [SharedConfigModule],
   controllers: [IngestorController],
   providers: [IngestorService],
 })
