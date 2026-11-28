@@ -14,9 +14,13 @@ describe('IngestorController', () => {
     ingestorController = app.get<IngestorController>(IngestorController);
   });
 
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(ingestorController.getHello()).toBe('Hello World!');
+  describe('health', () => {
+    it('should report the service is up', () => {
+      const result = ingestorController.health();
+
+      expect(result.status).toBe('ok');
+      expect(result.service).toBe('ingestor');
+      expect(typeof result.uptime).toBe('number');
     });
   });
 });
