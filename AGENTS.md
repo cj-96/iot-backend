@@ -13,3 +13,9 @@ Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-
 ### Domain docs
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+## Git workflow
+
+### Commits
+
+Always ask the user for explicit permission before creating a commit. Show the files to be staged and the commit message first, then wait for approval. This also applies to history-changing operations such as `commit --amend`, `rebase`, and `reset`. Do not commit until approved.
