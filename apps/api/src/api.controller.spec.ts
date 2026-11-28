@@ -14,9 +14,13 @@ describe('ApiController', () => {
     apiController = app.get<ApiController>(ApiController);
   });
 
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(apiController.getHello()).toBe('Hello World!');
+  describe('health', () => {
+    it('should report the service is up', () => {
+      const result = apiController.health();
+
+      expect(result.status).toBe('ok');
+      expect(result.service).toBe('api');
+      expect(typeof result.uptime).toBe('number');
     });
   });
 });

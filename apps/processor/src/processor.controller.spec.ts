@@ -14,9 +14,13 @@ describe('ProcessorController', () => {
     processorController = app.get<ProcessorController>(ProcessorController);
   });
 
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(processorController.getHello()).toBe('Hello World!');
+  describe('health', () => {
+    it('should report the service is up', () => {
+      const result = processorController.health();
+
+      expect(result.status).toBe('ok');
+      expect(result.service).toBe('processor');
+      expect(typeof result.uptime).toBe('number');
     });
   });
 });

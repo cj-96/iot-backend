@@ -1,24 +1,39 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
-import * as request from 'supertest';
-import { ProcessorModule } from './../src/processor.module';
+import request from 'supertest';
+import { ProcessorController } from './../src/processor.controller';
+import { ProcessorService } from './../src/processor.service';
+
+interface HealthResponse {
+  status: string;
+  service: string;
+  uptime: number;
+}
 
 describe('ProcessorController (e2e)', () => {
   let app: INestApplication;
 
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [ProcessorModule],
+      controllers: [ProcessorController],
+      providers: [ProcessorService],
     }).compile();
 
     app = moduleFixture.createNestApplication();
     await app.init();
   });
 
-  it('/ (GET)', () => {
-    return request(app.getHttpServer())
-      .get('/')
-      .expect(200)
-      .expect('Hello World!');
+  afterEach(async () => {
+    await app.close();
+  });
+
+  it('/health (GET)', async () => {
+    const server = app.getHttpServer() as Parameters<typeof request>[0];
+    const response = await request(server).get('/health').expect(200);
+    const body = response.body as HealthResponse;
+
+    expect(body.status).toBe('ok');
+    expect(body.service).toBe('processor');
+    expect(typeof body.uptime).toBe('number');
   });
 });
