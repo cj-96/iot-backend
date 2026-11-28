@@ -1,8 +1,10 @@
 import { NestFactory } from '@nestjs/core';
+import { ConfigService } from '@nestjs/config';
 import { ApiModule } from './api.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(ApiModule);
-  await app.listen(process.env.port ?? 3000);
+  const config = app.get(ConfigService);
+  await app.listen(Number(config.get('PORT')) || 3000);
 }
 void bootstrap();
