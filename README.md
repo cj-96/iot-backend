@@ -31,6 +31,17 @@ npm run start:dev:processor  # http://localhost:3002/health
 
 `npm start` and `npm run start:dev` start the API only. Ports come from `PORT`, `INGESTOR_PORT` and `PROCESSOR_PORT` in `.env`.
 
+## Phase 1: MQTT ingestion
+
+With EMQX running, start the ingestor and the device simulator in separate terminals:
+
+```bash
+npm run start:dev:ingestor
+npm run simulate -- --devices 100
+```
+
+The simulator publishes temperature/humidity readings to `devices/{id}/telemetry` every 2 seconds. The ingestor logs each valid reading with its device ID and warns on malformed ones. Pass `--qos 1` to observe duplicate deliveries; see [docs/phase-01-notes.md](docs/phase-01-notes.md) for the break-it checklist.
+
 ## Build and test
 
 ```bash
