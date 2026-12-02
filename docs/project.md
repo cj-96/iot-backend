@@ -26,7 +26,7 @@ Done when: all containers run and each Nest app boots with a health endpoint.
 
 Phase 1: MQTT ingestion (1 week)
 
-Learn: topics and wildcards (+, #), QoS 0/1/2, retained messages, Last Will and Testament, clean vs. persistent sessions, topic design (tenant/{id}/device/{id}/telemetry).
+Learn: topics and wildcards (+, #), QoS 0/1/2, retained messages, Last Will and Testament, clean vs. persistent sessions, topic design (devices/{id}/telemetry).
 Build:
 
 A device simulator script (Node, using mqtt.js) that publishes fake weather readings from N devices every few seconds.
@@ -106,7 +106,7 @@ Build:
 Provisioning endpoint that creates a device and issues credentials.
 Broker authentication via EMQX's HTTP auth hook or built-in database (Mosquitto needs a dynamic-security plugin).
 ACL: a device can only publish to its own topic.
-JWT + role guards on the REST/WebSocket side, and tenant scoping if you want multi-tenancy.
+JWT + role guards on the REST/WebSocket side.
 
 Done when: device A cannot publish as device B.
 

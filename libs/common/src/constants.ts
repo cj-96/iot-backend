@@ -4,5 +4,9 @@ export const KAFKA_TOPICS = {
 } as const;
 
 export const MQTT_TOPICS = {
-  TELEMETRY: 'devices/+/telemetry',
+  TELEMETRY_PATTERN: 'devices/+/telemetry',
 } as const;
+
+export function deviceTelemetryTopic(deviceId: string): string {
+  return `devices/${deviceId}/telemetry`;
+}
