@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      emqx:
+        image: emqx/emqx:5.8
+        ports:
+          - '1883:1883'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx eslint "{src,apps,libs,test}/**/*.ts"
+      - run: npx tsc -p apps/api/tsconfig.app.json --noEmit
+      - run: npx tsc -p apps/ingestor/tsconfig.app.json --noEmit
+      - run: npx tsc -p apps/processor/tsconfig.app.json --noEmit
+      - run: npm test -- --runInBand
+      - name: Wait for EMQX
+        run: |
+          for i in $(seq 1 30); do
+            if (echo > /dev/tcp/localhost/1883) 2>/dev/null; then exit 0; fi
+            sleep 2
+          done
+          echo "EMQX did not become ready" >&2
+          exit 1
+      - run: npm run test:mqtt

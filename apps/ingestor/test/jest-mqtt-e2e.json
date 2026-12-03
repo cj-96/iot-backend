@@ -1,0 +1,15 @@
+{
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": ".",
+  "testEnvironment": "node",
+  "testRegex": "mqtt-ingestion\\.e2e\\.ts$",
+  "transform": {
+    "^.+\\.(t|j)s$": [
+      "ts-jest",
+      { "tsconfig": "<rootDir>/../tsconfig.spec.json" }
+    ]
+  },
+  "moduleNameMapper": {
+    "^@app/common(|/.*)$": "<rootDir>/../../../libs/common/src/$1"
+  }
+}

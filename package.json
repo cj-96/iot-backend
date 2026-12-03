@@ -26,7 +26,8 @@
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "jest --projects apps/api/test/jest-e2e.json apps/ingestor/test/jest-e2e.json apps/processor/test/jest-e2e.json"
+    "test:e2e": "jest --projects apps/api/test/jest-e2e.json apps/ingestor/test/jest-e2e.json apps/processor/test/jest-e2e.json",
+    "test:mqtt": "jest --projects apps/ingestor/test/jest-mqtt-e2e.json --runInBand"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",

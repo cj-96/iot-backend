@@ -14,6 +14,16 @@ Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
 
+## Local notes
+
+### TODO file
+
+`docs/TODO.md` is a personal scratchpad. Do not read it unless the user explicitly asks you to.
+
+### Shared code in tests
+
+Import shared code from `@app/common/*` subpaths in Jest tests; the barrel loads ConfigModule and breaks Jest's CJS transform.
+
 ## Git workflow
 
 ### Commits
