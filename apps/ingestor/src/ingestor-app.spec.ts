@@ -1,3 +1,4 @@
+import { describe, expect, it, jest } from '@jest/globals';
 import { INestApplication } from '@nestjs/common';
 import { Transport } from '@nestjs/microservices';
 import { configureIngestorApp } from './ingestor-app';

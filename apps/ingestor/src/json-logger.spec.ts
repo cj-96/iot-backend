@@ -1,7 +1,15 @@
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  jest,
+} from '@jest/globals';
 import { JsonLogger } from './json-logger';
 
 describe('JsonLogger', () => {
-  let write: jest.SpyInstance<boolean, Parameters<typeof process.stdout.write>>;
+  let write: jest.SpiedFunction<typeof process.stdout.write>;
 
   beforeEach(() => {
     write = jest.spyOn(process.stdout, 'write').mockImplementation(() => true);

@@ -1,3 +1,11 @@
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  jest,
+} from '@jest/globals';
 import { Logger } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { MqttContext } from '@nestjs/microservices';
@@ -19,12 +27,16 @@ function contextFor(topic: string): MqttContext {
 
 describe('TelemetryController', () => {
   let controller: TelemetryController;
-  let log: jest.SpyInstance;
-  let warn: jest.SpyInstance;
+  let log: jest.SpiedFunction<typeof Logger.prototype.log>;
+  let warn: jest.SpiedFunction<typeof Logger.prototype.warn>;
 
   beforeEach(async () => {
-    log = jest.spyOn(Logger.prototype, 'log').mockImplementation();
-    warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation();
+    log = jest
+      .spyOn(Logger.prototype, 'log')
+      .mockImplementation(() => undefined);
+    warn = jest
+      .spyOn(Logger.prototype, 'warn')
+      .mockImplementation(() => undefined);
 
     const module: TestingModule = await Test.createTestingModule({
       controllers: [TelemetryController],

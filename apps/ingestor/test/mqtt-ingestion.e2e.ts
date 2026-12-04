@@ -1,3 +1,4 @@
+import { afterAll, beforeAll, describe, expect, it, jest } from '@jest/globals';
 import { INestApplication, Logger } from '@nestjs/common';
 import { MicroserviceOptions, Transport } from '@nestjs/microservices';
 import { Test, TestingModule } from '@nestjs/testing';
@@ -21,7 +22,7 @@ const reading = JSON.stringify({
 
 describe('MQTT ingestion (requires EMQX)', () => {
   let app: INestApplication;
-  let logSpy: jest.SpyInstance;
+  let logSpy: jest.SpiedFunction<typeof Logger.prototype.log>;
 
   beforeAll(async () => {
     const moduleRef: TestingModule = await Test.createTestingModule({

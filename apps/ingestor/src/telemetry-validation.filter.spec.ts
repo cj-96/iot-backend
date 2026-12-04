@@ -1,3 +1,11 @@
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  jest,
+} from '@jest/globals';
 import { ArgumentsHost, BadRequestException, Logger } from '@nestjs/common';
 import { MqttContext } from '@nestjs/microservices';
 import { deviceTelemetryTopic } from '@app/common/constants';
@@ -14,10 +22,12 @@ function hostFor(): ArgumentsHost {
 }
 
 describe('TelemetryValidationFilter', () => {
-  let warn: jest.SpyInstance;
+  let warn: jest.SpiedFunction<typeof Logger.prototype.warn>;
 
   beforeEach(() => {
-    warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation();
+    warn = jest
+      .spyOn(Logger.prototype, 'warn')
+      .mockImplementation(() => undefined);
   });
 
   afterEach(() => {

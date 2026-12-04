@@ -1,3 +1,4 @@
+import { describe, expect, it } from '@jest/globals';
 import { ArgumentMetadata, BadRequestException } from '@nestjs/common';
 import { TelemetryDto } from '@app/common/dto/telemetry.dto';
 import { createTelemetryValidationPipe } from './telemetry-validation';
