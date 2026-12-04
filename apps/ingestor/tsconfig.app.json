@@ -2,6 +2,7 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "declaration": false,
+    "types": ["node"],
     "outDir": "../../dist/apps/ingestor",
     "paths": {
       "@app/common": ["../../libs/common/src"],

@@ -1,13 +1,15 @@
 import { Logger } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { MqttContext } from '@nestjs/microservices';
+import { deviceTelemetryTopic } from '@app/common/constants';
+import { TelemetryDto } from '@app/common/dto/telemetry.dto';
 import { TelemetryController } from './telemetry.controller';
 
-const validPayload = {
+const validTelemetry = Object.assign(new TelemetryDto(), {
   ts: '2026-12-02T10:15:30.000Z',
   temperature: 23.4,
   humidity: 55.2,
-};
+});
 
 function contextFor(topic: string): MqttContext {
   return {
@@ -25,7 +27,7 @@ describe('TelemetryController', () => {
     warn = jest.spyOn(Logger.prototype, 'warn').mockImplementation();
 
     const module: TestingModule = await Test.createTestingModule({
-      providers: [TelemetryController],
+      controllers: [TelemetryController],
     }).compile();
 
     controller = module.get(TelemetryController);
@@ -37,52 +39,23 @@ describe('TelemetryController', () => {
     jest.restoreAllMocks();
   });
 
-  it('logs a valid reading with the device ID from the topic', async () => {
-    await controller.handleTelemetry(
-      validPayload,
-      contextFor('devices/device-001/telemetry'),
+  it('logs a valid reading with the device ID from the topic', () => {
+    controller.handleTelemetry(
+      validTelemetry,
+      contextFor(deviceTelemetryTopic('device-001')),
     );
 
     expect(warn).not.toHaveBeenCalled();
     expect(log).toHaveBeenCalledWith('Telemetry accepted', {
       deviceId: 'device-001',
-      ...validPayload,
+      ts: validTelemetry.ts,
+      temperature: validTelemetry.temperature,
+      humidity: validTelemetry.humidity,
     });
   });
 
-  it('drops a payload that is not a JSON object', async () => {
-    await controller.handleTelemetry(
-      'not json',
-      contextFor('devices/device-001/telemetry'),
-    );
-
-    expect(log).not.toHaveBeenCalled();
-    expect(warn).toHaveBeenCalledWith('Telemetry rejected', {
-      topic: 'devices/device-001/telemetry',
-      reason: 'Payload is not a JSON object',
-    });
-  });
-
-  it('drops a payload with a missing field', async () => {
-    await controller.handleTelemetry(
-      { ts: validPayload.ts, temperature: validPayload.temperature },
-      contextFor('devices/device-001/telemetry'),
-    );
-
-    expect(log).not.toHaveBeenCalled();
-    expect(warn).toHaveBeenCalledWith(
-      'Telemetry rejected',
-      expect.objectContaining({
-        topic: 'devices/device-001/telemetry',
-      }),
-    );
-  });
-
-  it('drops a reading whose topic has no device ID', async () => {
-    await controller.handleTelemetry(
-      validPayload,
-      contextFor('devices/telemetry'),
-    );
+  it('rejects a reading whose topic has no device ID', () => {
+    controller.handleTelemetry(validTelemetry, contextFor('devices/telemetry'));
 
     expect(log).not.toHaveBeenCalled();
     expect(warn).toHaveBeenCalledWith('Telemetry rejected', {

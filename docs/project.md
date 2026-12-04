@@ -106,7 +106,7 @@ Build:
 Provisioning endpoint that creates a device and issues credentials.
 Broker authentication via EMQX's HTTP auth hook or built-in database (Mosquitto needs a dynamic-security plugin).
 ACL: a device can only publish to its own topic.
-JWT + role guards on the REST/WebSocket side.
+JWT + role guards on the REST/WebSocket side, and tenant scoping if you want multi-tenancy.
 
 Done when: device A cannot publish as device B.
 

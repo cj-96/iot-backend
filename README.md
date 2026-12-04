@@ -40,7 +40,7 @@ npm run start:dev:ingestor
 npm run simulate -- --devices 100
 ```
 
-The simulator publishes temperature/humidity readings to `devices/{id}/telemetry` every 2 seconds. The ingestor logs each valid reading with its device ID and warns on malformed ones. Pass `--qos 1` to observe duplicate deliveries; see [docs/phase-01-notes.md](docs/phase-01-notes.md) for the break-it checklist.
+The simulator publishes temperature/humidity readings to `devices/{id}/telemetry` every 2 seconds. The ingestor logs each valid reading with its device ID and warns on malformed ones. Pass `--qos 1` to publish at QoS 1; duplicates are not guaranteed on a local broker — see [docs/phase-01-notes.md](docs/phase-01-notes.md) for the break-it checklist and how duplicates were observed.
 
 ## Build and test
 
